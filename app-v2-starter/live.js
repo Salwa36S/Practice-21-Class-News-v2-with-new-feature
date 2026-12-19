@@ -5,7 +5,7 @@ async function refreshQuietly() {
     allPosts = await request("/posts");
     showPosts();
   } catch (error){
-    
+    // Do nothing: the next tick will try again.
   }
 
 }

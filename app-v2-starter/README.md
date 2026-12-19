@@ -149,6 +149,14 @@ Files: `form.js`, `main.js`
 **Check:** type in the text field: the number grows. Press Edit on a post: the counter shows its length. Publish: it shows `0 / 500`.
 
 ---
+## My own feature: Favorites
+
+Files: `api.js`, `posts.js`, `main.js`, `index.html`, `styles.css`
+
+- A heart button on every post adds or removes it from the favorites.
+- The ids of the favorites are saved in `localStorage` (`favoritePosts`), so they stay after a refresh.
+- The **Favorites only** checkbox shows only the favorite posts. It works together with search, sort and "Mine only".
+- When you delete one of your posts, it is also removed from the favorites.
 
 ## More ideas
 

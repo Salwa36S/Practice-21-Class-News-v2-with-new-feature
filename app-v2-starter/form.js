@@ -5,7 +5,6 @@ async function submitForm(event) {
 
   submitButton.disabled = true;
   formMessage.textContent = "";
-
   const author = authorInput.value;
   const title = titleInput.value;
   const text = textInput.value;
@@ -39,7 +38,6 @@ function startEdit(post) {
   titleInput.value = post.title;
   textInput.value = post.text;
   updateTextCount()
-  // TODO Step 6: call updateTextCount()
   titleInput.focus();
 }
 
@@ -55,12 +53,10 @@ function resetForm() {
   textInput.value = "";
   formMessage.textContent = "";
   updateTextCount()
-  // TODO Step 6: call updateTextCount()
 }
 
 function updateTextCount() {
   textCount.textContent = `${textInput.value.length} / ${textInput.maxLength}`
-  // TODO: textCount.textContent = "120 / 500" (the length of the text and textInput.maxLength)
 }
 
 async function renamePost(post) {

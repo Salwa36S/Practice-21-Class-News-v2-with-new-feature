@@ -12,11 +12,11 @@ function saveKey(id, key) {
   localStorage.setItem("newsKeys", JSON.stringify(keys));
 }
 function getFavorites() {
-  return JSON.parse(localStorage.getItem("favoritePosts")) || [];
-}
+  return JSON.parse(localStorage.getItem("favoritePosts") || "[]");
+}//retrieves favorite post IDs from localStorage
 function saveFavorites(favorites) {
   localStorage.setItem("favoritePosts", JSON.stringify(favorites));
-}
+}//saved even after refreshing the page.
 async function request(path, options) {
   const response = await fetch(API + path, options);
   const data = await response.json();

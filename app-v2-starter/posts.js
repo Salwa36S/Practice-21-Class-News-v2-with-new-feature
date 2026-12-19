@@ -13,12 +13,6 @@ function createButton(text, className, onClick) {
   button.addEventListener("click", onClick);
   return button;
 }
-function getFavorites() {
-  return JSON.parse(localStorage.getItem("favoritePosts")) || [];
-}//retrieves favorite post IDs from localStorage
-function saveFavorites(favorites) {
-  localStorage.setItem("favoritePosts", JSON.stringify(favorites));
-}//saved even after refreshing the page.
 function addTofav(id) {
   let favor = getFavorites();
   if (favor.includes(id)) {
@@ -94,11 +88,11 @@ posts = posts.filter((p) => {
   return trimtit.includes(trimvalue)  
 })
 
-if(sortSelect.value ==="newest"){
-  posts.sort((a,b)=> new Date(b.createdAt) - new Date(a.createdAt) )
-}else if(sortSelect.value ==="oldest"){
-posts.sort((a,b)=> new Date(a.createdAt) - new Date(b.createdAt) )
-}
+ posts.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+
+  if (sortSelect.value === "newest") {
+    posts.reverse();
+  }
 if(mineInput.checked){
 posts = posts.filter(p => getKeys()[p.id])
 }
@@ -107,15 +101,12 @@ if (favoriteInput.checked) {
 
   posts = posts.filter((post) => favorites.includes(post.id));
 }
-
-console.log(getKeys())
   return posts;
 }
 
 function showPosts() {
   renderPosts(getVisiblePosts());
 }
-
 function showLoading() {
   list.innerHTML = "";
   statusBox.className = "";
