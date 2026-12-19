@@ -81,7 +81,7 @@ async function deletePost(id) {
 
   try {
     await request("/posts/" + id, { method: "DELETE", headers: { "X-Post-Key": getKeys()[id] } });
-
+    saveFavorites(getFavorites().filter((favoriteId) => favoriteId !== id));// Also remove the deleted post from the favorites.
     if (editingId === id) {
       resetForm();
     }
